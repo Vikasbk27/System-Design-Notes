@@ -1,0 +1,23 @@
+name: ✏️ Correction or improvement
+description: Found a mistake, a typo, or something that could be explained better?
+title: "[Fix] "
+labels: ["notes-fix"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where?
+      description: File and section, e.g. Lessons/Lesson04HTTPvsHTTPSExplained.md › Part 5
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong or unclear?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix
+      description: Even better, open a pull request with the change!

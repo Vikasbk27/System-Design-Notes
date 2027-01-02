@@ -1,0 +1,35 @@
+# Runs on every pull request (and on pushes to main).
+# Add "Check notes" as a required status check in the main-branch ruleset,
+# and a PR can't be merged if a lesson is malformed or the quiz data is stale.
+name: Check notes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    name: Check notes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Every lesson has matching review questions and answers
+        run: python3 Scripts/BuildQuiz.py --check
+
+      - name: Quiz data is up to date with the notes
+        run: |
+          python3 Scripts/BuildQuiz.py
+          if ! git diff --quiet -- QuizSite/Questions.js; then
+            echo "::error::QuizSite/Questions.js is out of date. Run 'python3 Scripts/BuildQuiz.py' and commit the result."
+            git diff --stat -- QuizSite/Questions.js
+            exit 1
+          fi
+
+      - name: Lab code compiles
+        run: python3 -m py_compile Labs/Lab07NotesAPI/Main.py
