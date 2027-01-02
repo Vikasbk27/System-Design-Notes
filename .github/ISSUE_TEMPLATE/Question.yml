@@ -1,0 +1,34 @@
+name: ❓ Question about a lesson
+description: Something didn't click? Ask here. Anyone reading the notes can answer.
+title: "[Lesson N] "
+labels: ["question"]
+body:
+  - type: dropdown
+    id: lesson
+    attributes:
+      label: Which lesson?
+      options:
+        - Lesson 1 · What happens when you type a URL
+        - Lesson 2 · How the internet works
+        - Lesson 3 · DNS
+        - Lesson 4 · HTTP vs HTTPS
+        - Lesson 5 · HTTP status codes
+        - Lesson 6 · APIs explained
+        - Lesson 7 · REST API
+        - Other / general
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What exactly is confusing?
+    validations:
+      required: true
+  - type: textarea
+    id: currentUnderstanding
+    attributes:
+      label: What do you think the answer is?
+      description: Try first, even if you're unsure. Explaining your current understanding is half the learning (Feynman technique).
+    validations:
+      required: true
