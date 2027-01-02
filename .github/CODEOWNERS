@@ -1,0 +1,4 @@
+# Code owners: their approval is required when the main-branch ruleset has
+# "Require review from Code Owners" turned on.
+# "*" = every file in the repo is owned by the repo owner.
+* @Vikasbk27
