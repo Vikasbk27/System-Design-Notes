@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Design Flashcards</title>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+  <header class="topBar">
+    <div>
+      <h1>System Design Flashcards</h1>
+      <p class="subtitle">Active recall + spaced repetition, built from the review questions in the notes.</p>
+    </div>
+    <a class="repoLink" href="https://github.com/Vikasbk27/System-Design-Notes">Notes on GitHub →</a>
+  </header>
+
+  <main>
+    <section class="panel" id="setupPanel">
+      <h2>1. Pick lessons</h2>
+      <div class="lessonGrid" id="lessonList"></div>
+      <div class="rowButtons">
+        <button class="ghost" id="selectAllButton">Select all</button>
+        <button class="ghost" id="selectNoneButton">Clear</button>
+      </div>
+
+      <h2>2. Pick a mode</h2>
+      <div class="modeGrid">
+        <label class="modeCard"><input type="radio" name="mode" value="due" checked>
+          <span><b>Due today</b><small>Spaced repetition: only cards you're about to forget</small></span></label>
+        <label class="modeCard"><input type="radio" name="mode" value="all">
+          <span><b>Everything, shuffled</b><small>All selected cards, mixed across lessons</small></span></label>
+        <label class="modeCard"><input type="radio" name="mode" value="weak">
+          <span><b>Weak spots</b><small>Only cards you've missed before</small></span></label>
+      </div>
+
+      <div class="startRow">
+        <button class="primary" id="startButton">Start</button>
+        <span id="startInfo" class="muted"></span>
+      </div>
+
+      <h2>Your progress</h2>
+      <div id="statsArea" class="statsArea"></div>
+      <button class="ghost danger" id="resetButton">Reset all progress</button>
+    </section>
+
+    <section class="panel hidden" id="cardPanel">
+      <div class="cardTop">
+        <span id="cardCounter" class="muted"></span>
+        <button class="ghost" id="quitButton">End session</button>
+      </div>
+      <div class="progressTrack"><div class="progressFill" id="progressFill"></div></div>
+
+      <article class="flashCard" id="flashCard" tabindex="0">
+        <div class="lessonTag" id="lessonTag"></div>
+        <div class="cardLabel">Question</div>
+        <div class="cardText" id="questionText"></div>
+        <div class="answerBlock hidden" id="answerBlock">
+          <div class="cardLabel">Answer</div>
+          <div class="cardText" id="answerText"></div>
+          <a id="notesLink" class="notesLink" target="_blank" rel="noopener">Open the lesson notes →</a>
+        </div>
+      </article>
+
+      <p class="hint" id="recallHint">Say or write your answer <b>before</b> revealing. The effort is what makes it stick.</p>
+
+      <div class="rowButtons centered" id="revealRow">
+        <button class="primary" id="revealButton">Show answer <kbd>Space</kbd></button>
+      </div>
+      <div class="rowButtons centered hidden" id="gradeRow">
+        <button class="missed" id="missedButton">Missed it <kbd>1</kbd></button>
+        <button class="hard" id="hardButton">Hard <kbd>2</kbd></button>
+        <button class="gotIt" id="gotItButton">Got it <kbd>3</kbd></button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="donePanel">
+      <h2>Session complete 🎉</h2>
+      <div id="sessionSummary"></div>
+      <button class="primary" id="backButton">Back to start</button>
+    </section>
+  </main>
+
+  <footer class="muted">Progress is saved in this browser only. Questions come from <code>Lessons/*.md</code>.</footer>
+
+  <script src="Questions.js"></script>
+  <script src="App.js"></script>
+</body>
+</html>
